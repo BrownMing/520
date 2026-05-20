@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>520 ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:"PingFang SC",sans-serif;
+}
+
+.container{
+    text-align:center;
+    color:#fff;
+    z-index:2;
+    animation:fadeIn 2s ease;
+}
+
+.title{
+    font-size:52px;
+    font-weight:bold;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+.text{
+    font-size:24px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:14px 36px;
+    border:none;
+    border-radius:999px;
+    background:#fff;
+    color:#ff4f81;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+.heart{
+    position:absolute;
+    color:#fff;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+    <div class="title">520 ❤️</div>
+
+    <div class="text">
+        遇见你之后<br>
+        我的世界开始变得温柔✨<br><br>
+
+        想陪你看日落星辰<br>
+        也想陪你走未来很久很久。<br><br>
+
+        我喜欢你 💖
+    </div>
+
+    <button class="btn" onclick="showLove()">
+        点我一下
+    </button>
+</div>
+
+<script>
+
+function showLove(){
+    alert("520快乐 ❤️\n余生请多指教～");
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<120;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2,
+        d:Math.random()*1
+    });
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="rgba(255,255,255,0.8)";
+    ctx.beginPath();
+
+    for(let i=0;i<stars.length;i++){
+        let s = stars[i];
+        ctx.moveTo(s.x,s.y);
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2,true);
+    }
+
+    ctx.fill();
+    moveStars();
+}
+
+function moveStars(){
+    for(let i=0;i<stars.length;i++){
+        let s = stars[i];
+        s.y += s.d;
+
+        if(s.y > canvas.height){
+            s.y = 0;
+            s.x = Math.random()*canvas.width;
+        }
+    }
+}
+
+setInterval(drawStars,33);
+
+</script>
+
+</body>
+</html>
