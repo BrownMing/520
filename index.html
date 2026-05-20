@@ -1,197 +1,455 @@
 <!DOCTYPE html>
 <html lang="zh">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>520 ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>520 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+        body {
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a1a;
+            font-family: "PingFang SC", sans-serif;
+        }
 
-body{
-    height:100vh;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ff758c,#ff7eb3);
-    font-family:"PingFang SC",sans-serif;
-}
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1
+        }
 
-.container{
-    text-align:center;
-    color:#fff;
-    z-index:2;
-    animation:fadeIn 2s ease;
-}
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(40px) scale(0.9);
+            animation: entrance 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+        }
 
-.title{
-    font-size:52px;
-    font-weight:bold;
-    margin-bottom:20px;
-    text-shadow:0 0 20px rgba(255,255,255,0.6);
-}
+        .title {
+            font-size: 60px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff006e, #ff4da6, #ffb3d9, #ff4da6, #ff006e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, pulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 110, 0.8));
+            margin-bottom: 24px;
+        }
 
-.text{
-    font-size:24px;
-    line-height:1.8;
-    margin-bottom:30px;
-}
+        .text {
+            font-size: 22px;
+            line-height: 2;
+            margin-bottom: 36px;
+            text-shadow: 0 0 10px rgba(255, 100, 200, 0.5);
+        }
 
-.btn{
-    padding:14px 36px;
-    border:none;
-    border-radius:999px;
-    background:#fff;
-    color:#ff4f81;
-    font-size:18px;
-    cursor:pointer;
-    transition:0.3s;
-    box-shadow:0 10px 30px rgba(0,0,0,0.15);
-}
+        .text-line {
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideIn 0.8s ease forwards;
+        }
 
-.btn:hover{
-    transform:scale(1.08);
-}
+        .btn {
+            position: relative;
+            padding: 16px 44px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff006e, #ff4da6);
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 0, 110, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
 
-.heart{
-    position:absolute;
-    color:#fff;
-    animation:float 6s linear infinite;
-    opacity:0.8;
-}
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(255, 0, 110, 0.8), 0 0 100px rgba(255, 0, 110, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
 
-canvas{
-    position:absolute;
-    top:0;
-    left:0;
-}
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255, 255, 255, 0.3), transparent 30%);
+            animation: spin 3s linear infinite;
+        }
 
-@keyframes float{
-    0%{
-        transform:translateY(100vh) scale(0.5);
-        opacity:0;
-    }
-    20%{
-        opacity:0.8;
-    }
-    100%{
-        transform:translateY(-10vh) scale(1.4);
-        opacity:0;
-    }
-}
+        .btn span {
+            position: relative;
+            z-index: 1
+        }
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-</style>
+        @keyframes entrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+    </style>
 </head>
 
 <body>
-
-<canvas id="canvas"></canvas>
-
-<div class="container">
-    <div class="title">520 ❤️</div>
-
-    <div class="text">
-        遇见你之后<br>
-        我的世界开始变得温柔✨<br><br>
-
-        想陪你看日落星辰<br>
-        也想陪你走未来很久很久。<br><br>
-
-        我喜欢你 💖
+    <canvas id="canvas"></canvas>
+    <div class="container" id="mainContainer">
+        <div class="title" id="title">520 ❤️</div>
+        <div class="text" id="textContent"></div>
+        <button class="btn" onclick="triggerLove(event)">
+            <span>💖 点击解锁爱意 💖</span>
+        </button>
     </div>
 
-    <button class="btn" onclick="showLove()">
-        点我一下
-    </button>
-</div>
-
-<script>
-
-function showLove(){
-    alert("520快乐 ❤️\n余生请多指教～");
-}
-
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤";
-
-    heart.style.left = Math.random() * window.innerWidth + "px";
-    heart.style.fontSize = Math.random() * 30 + 20 + "px";
-    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(()=>{
-        heart.remove();
-    },6000);
-}
-
-setInterval(createHeart,300);
-
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let stars = [];
-
-for(let i=0;i<120;i++){
-    stars.push({
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-        r:Math.random()*2,
-        d:Math.random()*1
-    });
-}
-
-function drawStars(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    ctx.fillStyle="rgba(255,255,255,0.8)";
-    ctx.beginPath();
-
-    for(let i=0;i<stars.length;i++){
-        let s = stars[i];
-        ctx.moveTo(s.x,s.y);
-        ctx.arc(s.x,s.y,s.r,0,Math.PI*2,true);
-    }
-
-    ctx.fill();
-    moveStars();
-}
-
-function moveStars(){
-    for(let i=0;i<stars.length;i++){
-        let s = stars[i];
-        s.y += s.d;
-
-        if(s.y > canvas.height){
-            s.y = 0;
-            s.x = Math.random()*canvas.width;
+    <script>
+        // ===== 打字机效果 =====
+        const lines = [
+            '遇见你之后',
+            '我的世界开始变得温柔 ✨',
+            '',
+            '想陪你看日落星辰 🌅',
+            '也想陪你走未来很久很久 🌙',
+            '',
+            '我爱你 💖'
+        ];
+        const textEl = document.getElementById('textContent');
+        let lineIdx = 0;
+        function typeLines() {
+            if (lineIdx >= lines.length) return;
+            const line = lines[lineIdx];
+            const div = document.createElement('div');
+            div.className = 'text-line';
+            div.style.animationDelay = (lineIdx * 0.3) + 's';
+            if (line === '') {
+                div.innerHTML = '<br>';
+            } else {
+                div.textContent = line;
+            }
+            textEl.appendChild(div);
+            lineIdx++;
+            setTimeout(typeLines, 300);
         }
-    }
-}
+        setTimeout(typeLines, 800);
 
-setInterval(drawStars,33);
+        // ===== 粒子爆炸特效 =====
+        function explodeAt(x, y) {
+            const colors = ['#ff006e', '#ff4da6', '#ffb3d9', '#ff69b4', '#fff', '#ffd700', '#ff1493'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 8 + 4;
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 200 + 80;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+                p.style.cssText = `
+            left:${x}px;top:${y}px;
+            width:${size}px;height:${size}px;
+            background:${colors[Math.floor(Math.random() * colors.length)]};
+            --tx:${tx}px;--ty:${ty}px;
+            box-shadow:0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]};
+        `;
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
 
-</script>
+        // ===== 按钮点击 - 超级爆炸 =====
+        let clickCount = 0;
+        const loveMessages = [
+            '你是我生命中最美的意外 💕',
+            '余生很长，我只想和你走 🌹',
+            '你的笑容是我见过最美的风景 🌸',
+            '520快乐！永远爱你 ❤️‍🔥',
+            '遇见你是我最大的幸运 🍀'
+        ];
+        function triggerLove(e) {
+            explodeAt(e.clientX, e.clientY);
+            setTimeout(() => explodeAt(e.clientX - 100, e.clientY - 50), 200);
+            setTimeout(() => explodeAt(e.clientX + 100, e.clientY - 50), 400);
+            setTimeout(() => explodeAt(e.clientX, e.clientY - 100), 600);
+            const msg = loveMessages[clickCount % loveMessages.length];
+            clickCount++;
+            showFloatingText(msg, e.clientX, e.clientY - 80);
+            const mc = document.getElementById('mainContainer');
+            mc.style.transform = 'scale(0.95)';
+            setTimeout(() => mc.style.transform = '', 150);
+        }
 
+        function showFloatingText(text, x, y) {
+            const el = document.createElement('div');
+            el.textContent = text;
+            el.style.cssText = `
+        position:fixed;left:${x}px;top:${y}px;z-index:9999;
+        color:#fff;font-size:20px;font-weight:bold;
+        text-shadow:0 0 20px #ff006e,0 0 40px #ff4da6;
+        pointer-events:none;white-space:nowrap;
+        transform:translate(-50%,0) scale(0.5);
+        opacity:0;
+        transition:all 1.5s cubic-bezier(0.16,1,0.3,1);
+    `;
+            document.body.appendChild(el);
+            requestAnimationFrame(() => {
+                el.style.transform = 'translate(-50%,-60px) scale(1)';
+                el.style.opacity = '1';
+            });
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translate(-50%,-120px) scale(1.2)';
+            }, 1500);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        // ===== Canvas 粒子系统 =====
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // 心形粒子
+        class HeartParticle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * W;
+                this.y = H + 20;
+                this.size = Math.random() * 15 + 8;
+                this.speedY = -(Math.random() * 2 + 1);
+                this.speedX = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.color = `hsl(${Math.random() * 40 + 330}, 100%, ${Math.random() * 30 + 60}%)`;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.05;
+                this.wave = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.wave += 0.03;
+                this.x += Math.sin(this.wave) * 0.8 + this.speedX;
+                this.rotation += this.rotSpeed;
+                this.opacity -= 0.002;
+                if (this.y < -20 || this.opacity <= 0) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                const s = this.size / 15;
+                ctx.beginPath();
+                ctx.moveTo(0, -3 * s);
+                ctx.bezierCurveTo(-8 * s, -12 * s, -18 * s, -3 * s, 0, 8 * s);
+                ctx.bezierCurveTo(18 * s, -3 * s, 8 * s, -12 * s, 0, -3 * s);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // 星光粒子
+        class StarParticle {
+            constructor() {
+                this.x = Math.random() * W;
+                this.y = Math.random() * H;
+                this.size = Math.random() * 2 + 0.5;
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.twinkleSpeed = Math.random() * 0.05 + 0.02;
+            }
+            update() { this.twinkle += this.twinkleSpeed; }
+            draw() {
+                const alpha = (Math.sin(this.twinkle) + 1) / 2 * 0.8 + 0.1;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = '#fff';
+                ctx.shadowBlur = this.size * 4;
+                ctx.shadowColor = '#fff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // 流星
+        class Meteor {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * W * 1.5;
+                this.y = -10;
+                this.len = Math.random() * 80 + 50;
+                this.speed = Math.random() * 8 + 6;
+                this.opacity = 1;
+                this.active = Math.random() < 0.01;
+            }
+            update() {
+                if (!this.active) {
+                    if (Math.random() < 0.002) this.active = true;
+                    return;
+                }
+                this.x -= this.speed * 0.7;
+                this.y += this.speed;
+                this.opacity -= 0.01;
+                if (this.y > H || this.opacity <= 0) {
+                    this.active = false;
+                    this.reset();
+                }
+            }
+            draw() {
+                if (!this.active) return;
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                const grad = ctx.createLinearGradient(this.x, this.y, this.x + this.len * 0.7, this.y - this.len);
+                grad.addColorStop(0, '#fff');
+                grad.addColorStop(1, 'transparent');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x + this.len * 0.7, this.y - this.len);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // 初始化粒子
+        const hearts = Array.from({ length: 25 }, () => new HeartParticle());
+        const stars = Array.from({ length: 150 }, () => new StarParticle());
+        const meteors = Array.from({ length: 5 }, () => new Meteor());
+
+        // 动画帧渲染
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            // 深色渐变背景
+            const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
+            bgGrad.addColorStop(0, '#1a0a2e');
+            bgGrad.addColorStop(0.5, '#16082a');
+            bgGrad.addColorStop(1, '#0a0a1a');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+            // 绘制星星
+            stars.forEach(s => { s.update(); s.draw(); });
+            // 绘制流星
+            meteors.forEach(m => { m.update(); m.draw(); });
+            // 绘制心形粒子
+            hearts.forEach(h => { h.update(); h.draw(); });
+            // 中心光晕
+            ctx.globalAlpha = 0.15;
+            const glow = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 300);
+            glow.addColorStop(0, '#ff006e');
+            glow.addColorStop(1, 'transparent');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 鼠标移动拖尾粒子
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.7) return;
+            const p = document.createElement('div');
+            const size = Math.random() * 6 + 3;
+            const colors = ['#ff006e', '#ff4da6', '#ffb3d9', '#fff'];
+            p.style.cssText = `
+        position:fixed;pointer-events:none;z-index:5;
+        left:${e.clientX}px;top:${e.clientY}px;
+        width:${size}px;height:${size}px;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius:50%;
+        box-shadow:0 0 ${size * 2}px currentColor;
+        transition:all 1s ease-out;
+        opacity:1;
+    `;
+            document.body.appendChild(p);
+            requestAnimationFrame(() => {
+                p.style.transform = `translate(${(Math.random() - 0.5) * 60}px, ${(Math.random() - 0.5) * 60}px) scale(0)`;
+                p.style.opacity = '0';
+            });
+            setTimeout(() => p.remove(), 1000);
+        });
+    </script>
 </body>
+
 </html>
